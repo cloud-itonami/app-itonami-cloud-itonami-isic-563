@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OrderQueueEntry } from './OrderQueueEntry.js';
-import type { SupplyCoordinationRecord } from './SupplyCoordinationRecord.js';
-import type { StaffShiftProposal } from './StaffShiftProposal.js';
+import type { Isic563SchemeEntry } from './Isic563SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SeatingArrangement {
+export namespace Isic563Receipt {
   export type PropertyKeys =
-    | 'capacityCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastRescheduledAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'zoneLabel';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly orderQueueEntries: OrderQueueEntry.ObjectSet;
-    readonly shiftProposal: $SingleLinkAccessor<StaffShiftProposal>;
-    readonly supplyRecord: $SingleLinkAccessor<SupplyCoordinationRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic563SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace SeatingArrangement {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,15 +70,39 @@ export namespace SeatingArrangement {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRescheduledAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastRescheduledAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,41 +118,41 @@ export namespace SeatingArrangement {
     /**
      *   property status: active
      *
-     *   display name: 'ZoneLabel'
+     *   display name: 'VerifiedAt'
      */
-    readonly zoneLabel: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SeatingArrangement, SeatingArrangement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic563Receipt, Isic563Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SeatingArrangement.Props = keyof SeatingArrangement.Props,
-  > = $Osdk.Instance<SeatingArrangement, OPTIONS, K>;
+    K extends keyof Isic563Receipt.Props = keyof Isic563Receipt.Props,
+  > = $Osdk.Instance<Isic563Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SeatingArrangement.Props = keyof SeatingArrangement.Props,
+    K extends keyof Isic563Receipt.Props = keyof Isic563Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SeatingArrangement extends $ObjectTypeDefinition {
+export interface Isic563Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SeatingArrangement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic563Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SeatingArrangement.ObjectSet;
-    props: SeatingArrangement.Props;
-    linksType: SeatingArrangement.Links;
-    strictProps: SeatingArrangement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SeatingArrangement';
-    description: 'A table or seating zone record within a beverage-serving establishment, used for scheduling logistics.';
-    displayName: 'Seating Arrangement';
+    objectSet: Isic563Receipt.ObjectSet;
+    props: Isic563Receipt.Props;
+    linksType: Isic563Receipt.Links;
+    strictProps: Isic563Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic563Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-563.';
+    displayName: 'ISIC-563 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,26 +160,24 @@ export interface SeatingArrangement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orderQueueEntries: $ObjectMetadata.Link<OrderQueueEntry, true>;
-      shiftProposal: $ObjectMetadata.Link<StaffShiftProposal, false>;
-      supplyRecord: $ObjectMetadata.Link<SupplyCoordinationRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic563SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityCount'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,12 +193,6 @@ export interface SeatingArrangement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,15 +205,39 @@ export interface SeatingArrangement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRescheduledAt'
+       *   display name: 'ReceiptId'
        */
-      lastRescheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,25 +253,25 @@ export interface SeatingArrangement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZoneLabel'
+       *   display name: 'VerifiedAt'
        */
-      zoneLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SeatingArrangement';
+    rid: 'ri.Isic563Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SeatingArrangement = {
+export const Isic563Receipt = {
   type: 'object',
-  apiName: 'SeatingArrangement',
+  apiName: 'Isic563Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SeatingArrangement',
+    rid: 'ri.Isic563Receipt',
   },
-} satisfies SeatingArrangement & { internalDoNotUseMetadata: { rid: string } } as SeatingArrangement;
+} satisfies Isic563Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic563Receipt;
